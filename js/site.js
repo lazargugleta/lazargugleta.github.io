@@ -188,7 +188,7 @@
     }
 
     function initAnalytics() {
-        document.addEventListener('click', function (e) {
+        function onClick(e) {
             const el = e.target.closest('a[href], button');
             if (!el) return;
             const area = el.closest('section[id], aside[class], header, footer');
@@ -208,6 +208,12 @@
                     track('outbound-click', { url: el.href.split('?')[0].slice(0, 500), section: section });
                 }
             }
+        }
+
+        document.addEventListener('click', onClick);
+        // Middle-click opens links in a new tab without firing 'click'; links only, since buttons ignore it.
+        document.addEventListener('auxclick', function (e) {
+            if (e.button === 1 && e.target.closest('a[href]')) onClick(e);
         });
 
         document.addEventListener('submit', function (e) {
