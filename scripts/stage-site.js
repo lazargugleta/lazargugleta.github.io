@@ -68,6 +68,71 @@ function copyDir(relDir) {
 filesToCopy.forEach(copyFile);
 dirsToCopy.forEach(copyDir);
 
+const repoRoot = path.resolve(__dirname, '..');
+const SITE = 'https://www.lazargugleta.com';
+
+// Build _site/feed.xml (RSS 2.0) from the blog.html cards.
+const decode = s => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
+    .replace(/&(amp|lt|gt|quot|bull|ldquo|rdquo|lsquo|rsquo|ndash|mdash|rarr|hellip|nbsp);/g, (_, e) => ({
+        amp: '&', lt: '<', gt: '>', quot: '"', bull: '•', ldquo: '“', rdquo: '”', lsquo: '‘',
+        rsquo: '’', ndash: '–', mdash: '—', rarr: '→', hellip: '…', nbsp: ' '
+    })[e]);
+const xml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const blogHtml = fs.readFileSync(path.join(repoRoot, 'blog.html'), 'utf8');
+const items = [...blogHtml.matchAll(/<a class="blog-card"[^>]*>[\s\S]*?<\/a>/g)].map(([card]) => {
+    const attr = name => (card.match(new RegExp(`${name}="([^"]*)"`)) || [])[1];
+    const title = (card.match(/<h2 class="blog-card-title">([\s\S]*?)<\/h2>/) || [])[1];
+    const desc = (card.match(/<div class="blog-card-desc">([\s\S]*?)<\/div>/) || [])[1] || '';
+    const date = attr('data-date');
+    if (!title || !attr('href') || !/^\d{4}-\d{2}$/.test(date || '')) {
+        throw new Error(`feed: malformed blog card (index ${attr('data-index')})`);
+    }
+    return { title: decode(title), link: decode(attr('href')), desc: decode(desc), date, index: +attr('data-index') };
+}).sort((a, b) => b.date.localeCompare(a.date) || b.index - a.index);
+const pubDate = ym => new Date(`${ym}-01T00:00:00Z`).toUTCString().replace('GMT', '+0000');
+const feed = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Lazar Gugleta - Blog</title>
+<link>${SITE}/blog.html</link>
+<description>Articles and tutorials on data systems, AI tooling, web scraping, and Python.</description>
+<language>en</language>
+<atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>${pubDate(items[0].date)}</lastBuildDate>
+${items.map(i => `<item>
+<title>${xml(i.title)}</title>
+<link>${xml(i.link)}</link>
+<guid isPermaLink="true">${xml(i.link)}</guid>
+<pubDate>${pubDate(i.date)}</pubDate>
+<description>${xml(i.desc)}</description>
+</item>`).join('\n')}
+</channel>
+</rss>
+`;
+fs.writeFileSync(path.join(targetDir, 'feed.xml'), feed);
+console.log(`Feed: ${items.length} items`);
+
+// Stamp sitemap <lastmod> with each page's last commit date (kept as-is in shallow clones, where git dates are wrong).
+const git = args => require('child_process').execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8' }).trim();
+let shallow = true;
+try { shallow = git(['rev-parse', '--is-shallow-repository']) !== 'false'; } catch { /* no git: keep dates */ }
+const sitemapPath = path.join(targetDir, 'sitemap.xml');
+const pageFor = { [`${SITE}/`]: 'index.html', [`${SITE}/blog.html`]: 'blog.html' };
+if (shallow) {
+    console.log('Sitemap: lastmod kept (shallow or no git history)');
+} else {
+    const sitemap = fs.readFileSync(sitemapPath, 'utf8').replace(
+        /(<loc>([^<]+)<\/loc>\s*<lastmod>)([^<]+)(<\/lastmod>)/g,
+        (m, pre, loc, old, post) => {
+            let date = '';
+            try { date = pageFor[loc] ? git(['log', '-1', '--format=%cs', '--', pageFor[loc]]) : ''; } catch { /* keep */ }
+            return pre + (/^\d{4}-\d{2}-\d{2}$/.test(date) ? date : old) + post;
+        });
+    fs.writeFileSync(sitemapPath, sitemap);
+    console.log('Sitemap: lastmod stamped from git');
+}
+
 function getDirStats(dir) {
     let count = 0;
     let totalBytes = 0;
