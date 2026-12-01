@@ -755,6 +755,10 @@ h1 {
     flex-direction: column;
 }
 
+.blog-results .newsletter {
+    margin-bottom: 20px;
+}
+
 .blog-results .footer {
     margin-top: auto;
 }
