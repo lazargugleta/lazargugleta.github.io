@@ -638,11 +638,23 @@
             text-decoration: none;
         }
 
-        .newsletter-copy .newsletter-options {
+        .newsletter-options {
+            justify-content: space-between;
             display: flex;
             align-items: center;
             flex-wrap: wrap;
             gap: 8px 12px;
+        }
+
+        .newsletter-options .newsletter-heading {
+            margin: 0;
+        }
+
+        .signup-caption {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-2);
+            font-size: 14px;
         }
 
         .writing-blog-btn:hover {
