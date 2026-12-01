@@ -640,6 +640,7 @@
 
         .writing-archive-link + .newsletter {
             margin-top: 12px;
+            padding-block: 4px 0;
         }
 
         .newsletter .newsletter-heading {
