@@ -15,7 +15,7 @@ under a script lock. Email cells are stored as literal text.
 2. Deploy as **Web app**, executing as **Me**, accessible to **Anyone**.
 3. Authorize spreadsheet access in your Google account. Keep the spreadsheet
    private; do not publish it or enable public link sharing.
-4. Set the website form's `action` to the deployment URL ending in `/exec`.
+4. Set `endpoint` in `netlify/functions/newsletter.mjs` to the deployment URL ending in `/exec`.
 5. When changing backend code, update the deployment to a new version.
 
 Run `node scripts/newsletter-check.js` for backend logic checks. A live form
