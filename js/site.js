@@ -240,6 +240,7 @@
             button.disabled = true;
             clearTimeout(timer);
             toast.textContent = 'Subscribing…';
+            toast.classList.add('is-visible');
             try {
                 const response = await fetch('https://www.lazargugleta.com/.netlify/functions/newsletter', {
                     method: 'POST', body: new URLSearchParams(new FormData(signup)),
@@ -253,7 +254,10 @@
                 toast.textContent = 'Could not confirm your signup. Please try again.';
             } finally {
                 button.disabled = false;
-                timer = setTimeout(() => { toast.textContent = ''; }, 6000);
+                timer = setTimeout(() => {
+                    toast.classList.remove('is-visible');
+                    timer = setTimeout(() => { toast.textContent = ''; }, 200);
+                }, 6000);
             }
         });
     }

@@ -583,14 +583,34 @@ body.light .theme-icon-moon {
     transform: none;
 }
 
-.newsletter-toast:not(:empty) {
-    margin-top: 8px;
-    width: fit-content;
+.newsletter-signup {
+    position: relative;
+}
+
+.newsletter-toast {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
     max-width: 100%;
-    padding: 12px 18px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    box-shadow: var(--shadow-sm);
+    padding-inline-start: 10px;
+    border-inline-start: 2px solid var(--accent);
+    color: var(--text-2);
+    font-size: 13px;
+    line-height: 1.4;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-3px);
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+.newsletter-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .newsletter-toast {
+        transition: none;
+        transform: none;
+    }
 }
