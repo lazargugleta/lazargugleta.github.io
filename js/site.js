@@ -229,6 +229,35 @@
         }
     }
 
+    const signup = document.querySelector('.newsletter form');
+    if (signup) {
+        const button = signup.querySelector('[type="submit"]');
+        const toast = document.querySelector('.newsletter-toast');
+        let timer;
+        signup.addEventListener('submit', async function (event) {
+            event.preventDefault();
+            if (button.disabled) return;
+            button.disabled = true;
+            clearTimeout(timer);
+            toast.textContent = 'Subscribing…';
+            try {
+                const response = await fetch('https://www.lazargugleta.com/.netlify/functions/newsletter', {
+                    method: 'POST', body: new URLSearchParams(new FormData(signup)),
+                    signal: AbortSignal.timeout(20000), credentials: 'omit'
+                });
+                const result = await response.json();
+                if (typeof result.message !== 'string' || !result.message) throw new Error('Missing signup result');
+                toast.textContent = result.message;
+                if (response.ok) signup.reset();
+            } catch {
+                toast.textContent = 'Could not confirm your signup. Please try again.';
+            } finally {
+                button.disabled = false;
+                timer = setTimeout(() => { toast.textContent = ''; }, 6000);
+            }
+        });
+    }
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function () {
             initAnalytics();

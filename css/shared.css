@@ -582,3 +582,19 @@ body.light .theme-icon-moon {
 .skip-link:focus {
     transform: none;
 }
+
+.newsletter-toast:not(:empty) {
+    position: fixed;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+}
