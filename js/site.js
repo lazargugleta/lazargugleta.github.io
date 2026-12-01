@@ -242,7 +242,7 @@
             toast.textContent = 'Subscribing…';
             toast.classList.add('is-visible');
             try {
-                const response = await fetch('https://www.lazargugleta.com/.netlify/functions/newsletter', {
+                const response = await fetch(signup.action, {
                     method: 'POST', body: new URLSearchParams(new FormData(signup)),
                     signal: AbortSignal.timeout(20000), credentials: 'omit'
                 });
