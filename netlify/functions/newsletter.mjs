@@ -19,6 +19,7 @@ export default async function newsletter(request) {
         return reply(400, 'Please check your email address.');
     }
     const email = data.get('email').trim().toLowerCase();
+    if (!/^[a-z0-9.!#$%&'*+\-/=?^_`{|}~]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+$/i.test(email)) return reply(400, 'Please check your email address.');
     const domain = email.slice(email.lastIndexOf('@') + 1);
     if (excludedDomains.some(blocked => domain === blocked || domain.endsWith('.' + blocked))) {
         return reply(400, 'Please use a permanent email address.');
