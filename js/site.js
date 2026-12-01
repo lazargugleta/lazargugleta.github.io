@@ -239,12 +239,12 @@
             if (button.disabled) return;
             button.disabled = true;
             clearTimeout(timer);
-            toast.textContent = 'Subscribing…';
+            toast.textContent = 'Submitting… You can keep browsing.';
             toast.classList.add('is-visible');
             try {
                 const response = await fetch(signup.action, {
                     method: 'POST', body: new URLSearchParams(new FormData(signup)),
-                    signal: AbortSignal.timeout(20000), credentials: 'omit'
+                    signal: AbortSignal.timeout(20000), credentials: 'omit', keepalive: true
                 });
                 const result = await response.json();
                 if (typeof result.message !== 'string' || !result.message) throw new Error('Missing signup result');
