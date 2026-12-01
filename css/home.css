@@ -633,21 +633,17 @@
             transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease, color 160ms ease;
         }
 
-        .newsletter .writing-blog-btn {
-            color: var(--text);
-            text-decoration: none;
+        .writing-archive-link {
+            margin-top: 12px;
+            text-align: right;
         }
 
-        .newsletter-options {
-            justify-content: space-between;
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px 12px;
+        .writing-archive-link + .newsletter {
+            margin-top: 12px;
         }
 
-        .newsletter-options .newsletter-heading {
-            margin: 0;
+        .newsletter .newsletter-heading {
+            margin-bottom: 0;
         }
 
         .signup-caption {
