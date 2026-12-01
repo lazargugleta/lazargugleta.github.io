@@ -1,4 +1,4 @@
-const endpoint = 'https://script.google.com/macros/s/AKfycbxIxG-7F3QJZMVcykOapSVy42PYNR4AjzaB7aE4TPk-CGdE1nMv5JQ7PAF9ONJkHv8SYQ/exec';
+import { getStore } from '@netlify/blobs';
 
 // Common disposable domains from github.com/disposable-email-domains/disposable-email-domains.
 const excludedDomains = [
@@ -25,16 +25,10 @@ export default async function newsletter(request) {
         return reply(400, 'Please use a permanent email address.');
     }
     try {
-        const response = await fetch(endpoint, {
-            method: 'POST',
-            body: new URLSearchParams({ email, consent: 'yes' }),
-            signal: AbortSignal.timeout(15000)
-        });
-        const page = await response.text();
-        if (response.ok && page.includes('Your signup has been received.')) return reply(200, 'Thanks for subscribing!');
-        if (response.ok && page.includes('enter a valid email address.')) return reply(400, 'Please check your email address.');
+        const queue = getStore('newsletter-pending');
+        await queue.setJSON(crypto.randomUUID(), { email, consent: 'yes' });
+        return reply(202, 'Signup received');
     } catch {
-        // A timeout can occur after Google has already saved the address.
+        return reply(503, 'Could not confirm your signup. Please try again.');
     }
-    return reply(502, 'Could not confirm your signup. Please try again.');
 }
