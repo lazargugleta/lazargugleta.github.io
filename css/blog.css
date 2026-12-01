@@ -756,7 +756,7 @@ h1 {
 }
 
 .blog-results .newsletter {
-    margin-bottom: 20px;
+    margin: 0 0 20px;
 }
 
 .blog-results .footer {
@@ -768,7 +768,7 @@ h1 {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
-    padding-bottom: 64px;
+    padding-bottom: 12px;
 }
 
 .blog-card {
@@ -1147,7 +1147,7 @@ h1 {
 }
 
 .pagination-info {
-    margin: 16px 0 48px;
+    margin: 4px 0 0;
     text-align: center;
     font-size: 12px;
     color: var(--faint);
