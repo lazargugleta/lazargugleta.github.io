@@ -216,10 +216,6 @@
             if (e.button === 1 && e.target.closest('a[href]')) onClick(e);
         });
 
-        document.addEventListener('submit', function (e) {
-            if (e.target.closest('.newsletter')) track('newsletter-submit', { page: location.pathname });
-        });
-
         const search = document.getElementById('article-search');
         if (search) {
             search.addEventListener('change', function () {
@@ -249,7 +245,11 @@
                 const result = await response.json();
                 if (typeof result.message !== 'string' || !result.message) throw new Error('Missing signup result');
                 toast.textContent = result.message;
-                if (response.ok) signup.reset();
+                if (response.ok) {
+                    signup.reset();
+                    // Count only accepted signups; rejected bot submits don't inflate the stat.
+                    track('newsletter-submit', { page: location.pathname });
+                }
             } catch {
                 toast.textContent = 'Could not confirm your signup. Please try again.';
             } finally {
