@@ -1443,6 +1443,58 @@
             display: block;
         }
 
+        /* MediuMatch card: pencil writing a looping cursive line (bottom-right) */
+        .mm-write {
+            position: absolute;
+            right: 18px;
+            bottom: 14px;
+            width: 110px;
+            height: 40px;
+            color: #a78bfa;
+            pointer-events: none;
+        }
+        :is(html.light, body.light) .mm-write {
+            color: #7c3aed;
+        }
+        .mm-write-ink {
+            display: block;
+            opacity: 0.7;
+        }
+        .mm-write-ink path {
+            stroke: currentColor;
+            stroke-width: 1.6;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-dasharray: 1;
+            animation: mm-ink 5s linear infinite;
+        }
+        .mm-write-pencil {
+            position: absolute;
+            top: 0;
+            left: 0;
+            offset-path: path("M4 28 C10 14 18 14 14 26 C12 32 22 30 26 22 C30 14 38 14 34 26 C32 32 42 30 46 22 C50 14 58 14 54 26 C52 32 62 30 66 22 C70 14 78 14 74 26 C72 32 82 30 90 24 L104 19");
+            offset-rotate: 0deg;
+            offset-anchor: 11% 89%;
+            animation: mm-pencil 5s linear infinite;
+        }
+        @keyframes mm-ink {
+            0% { stroke-dashoffset: 1; opacity: 1; }
+            60% { stroke-dashoffset: 0; opacity: 1; }
+            85% { stroke-dashoffset: 0; opacity: 1; }
+            95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+        }
+        @keyframes mm-pencil {
+            0% { offset-distance: 0%; opacity: 0; }
+            4% { opacity: 1; }
+            60% { offset-distance: 100%; }
+            85% { offset-distance: 100%; opacity: 1; }
+            95%, 100% { offset-distance: 100%; opacity: 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .mm-write-ink path { animation: none; stroke-dashoffset: 0; }
+            .mm-write-pencil { display: none; }
+        }
+
         /* MediuMatch Project Card Hover */
         .project-card[data-project="mediumatch"]:hover {
             border-color: rgba(139, 92, 246, 0.45);
