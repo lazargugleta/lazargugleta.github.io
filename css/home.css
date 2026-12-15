@@ -1176,6 +1176,10 @@
             gap: 14px;
         }
 
+        .writing-card[data-publisher="personal"] {
+            grid-column: 1 / -1;
+        }
+
         .writing-card {
             border: 1px solid var(--border);
             border-radius: 10px;

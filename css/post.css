@@ -1,0 +1,28 @@
+.post {
+    max-width: 680px;
+    margin: clamp(36px, 6vw, 80px) auto;
+    font-size: clamp(17px, 1.6vw, 19px);
+    line-height: 1.7;
+    color: var(--text-2);
+}
+.post h1, .post h2, .post strong, .post summary { color: var(--text); }
+.post h1, .post h2 { text-wrap: balance; letter-spacing: -.035em; line-height: 1.12; }
+.post h1 { margin: 16px 0 32px; font-size: clamp(34px, 5vw, 56px); }
+.post h2 { margin: 2em 0 .75em; font-size: 1.55em; }
+.post p { margin: 1em 0; }
+.post blockquote { border-left: 3px solid var(--accent); padding-left: 1em; color: var(--text); font-size: 1.1em; font-style: italic; }
+.post a { color: var(--text); text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--accent); }
+.post a:hover { color: var(--accent); }
+.post figure, .post table { margin: 1.7em 0; }
+.post img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.post .byline, .post figcaption, .post caption { font-size: .82em; color: var(--muted); line-height: 1.5; }
+.post figcaption { margin-top: 12px; }
+.post table { width: 100%; border-collapse: collapse; font-size: clamp(13px, 3.6vw, 17px); font-variant-numeric: tabular-nums; }
+.post caption { text-align: left; margin-bottom: .5em; }
+.post th, .post td { border-bottom: 1px solid var(--border); text-align: right; padding: .5em 0; }
+.post th:first-child { text-align: left; }
+.post details, .post aside { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1em 1.2em; font-size: .92em; }
+.post summary { cursor: pointer; font-weight: 600; }
+.post details p { margin-bottom: 0; }
+.post aside { margin-top: 2em; overflow-wrap: anywhere; }
+.post aside p { margin: .5em 0; }

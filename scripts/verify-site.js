@@ -36,6 +36,7 @@ console.log('\n--- 2. Validating HTML Pages & Local References ---');
 const htmlFiles = [
     'index.html',
     'blog.html',
+    'wishlist-shops.html',
     '404.html'
 ];
 
@@ -136,7 +137,7 @@ assert(fs.existsSync('sitemap.xml'), 'sitemap.xml exists');
 assert(fs.readFileSync('sitemap.xml', 'utf8').includes('https://www.lazargugleta.com/'), 'sitemap.xml references canonical home URL');
 
 console.log('\n--- 3. Validating CSS Stylesheets & Assets ---');
-const cssFiles = ['css/shared.css', 'css/home.css', 'css/blog.css'];
+const cssFiles = ['css/shared.css', 'css/home.css', 'css/blog.css', 'css/post.css'];
 cssFiles.forEach(relPath => {
     assert(fs.existsSync(relPath), `CSS file exists: ${relPath}`);
     const content = fs.readFileSync(relPath, 'utf8');
