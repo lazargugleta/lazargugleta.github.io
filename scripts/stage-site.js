@@ -16,6 +16,7 @@ fs.mkdirSync(targetDir, { recursive: true });
 const filesToCopy = [
     'index.html',
     'blog.html',
+    'wishlist-shops.html',
     '404.html',
     'apple-touch-icon.png',
     'favicon-16x16.png',
@@ -84,13 +85,13 @@ const items = [...blogHtml.matchAll(/<a class="blog-card"[^>]*>[\s\S]*?<\/a>/g)]
     const attr = name => (card.match(new RegExp(`${name}="([^"]*)"`)) || [])[1];
     const title = (card.match(/<h2 class="blog-card-title">([\s\S]*?)<\/h2>/) || [])[1];
     const desc = (card.match(/<div class="blog-card-desc">([\s\S]*?)<\/div>/) || [])[1] || '';
-    const date = attr('data-date');
-    if (!title || !attr('href') || !/^\d{4}-\d{2}$/.test(date || '')) {
+    const date = attr('datetime') || attr('data-date');
+    if (!title || !attr('href') || !/^\d{4}-\d{2}(-\d{2})?$/.test(date || '')) {
         throw new Error(`feed: malformed blog card (index ${attr('data-index')})`);
     }
-    return { title: decode(title), link: decode(attr('href')), desc: decode(desc), date, index: +attr('data-index') };
+    return { title: decode(title), link: new URL(decode(attr('href')), SITE).href, desc: decode(desc), date, index: +attr('data-index') };
 }).sort((a, b) => b.date.localeCompare(a.date) || b.index - a.index);
-const pubDate = ym => new Date(`${ym}-01T00:00:00Z`).toUTCString().replace('GMT', '+0000');
+const pubDate = date => new Date(date).toUTCString().replace('GMT', '+0000');
 const feed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
@@ -118,7 +119,7 @@ const git = args => require('child_process').execFileSync('git', args, { cwd: re
 let shallow = true;
 try { shallow = git(['rev-parse', '--is-shallow-repository']) !== 'false'; } catch { /* no git: keep dates */ }
 const sitemapPath = path.join(targetDir, 'sitemap.xml');
-const pageFor = { [`${SITE}/`]: 'index.html', [`${SITE}/blog.html`]: 'blog.html' };
+const pageFor = { [`${SITE}/`]: 'index.html', [`${SITE}/blog.html`]: 'blog.html', [`${SITE}/wishlist-shops`]: 'wishlist-shops.html' };
 if (shallow) {
     console.log('Sitemap: lastmod kept (shallow or no git history)');
 } else {

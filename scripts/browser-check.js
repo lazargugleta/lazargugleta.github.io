@@ -450,7 +450,8 @@ async function runTests() {
         assert(writingMediumatchColor === 'violet', 'MediuMatch publisher badge in writing card matches brand violet');
 
         const writingCardsCount = await client.evaluate('document.querySelectorAll(".writing-grid .writing-card").length');
-        assert(writingCardsCount === 6, `Writing section rendered 6 article cards (got ${writingCardsCount})`);
+        assert(writingCardsCount === 7, `Writing section rendered 7 article cards (got ${writingCardsCount})`);
+        assert(await client.evaluate('document.querySelector(".writing-grid .writing-card").getAttribute("href") === "wishlist-shops.html"'), 'Homepage links to the wishlist article');
         const mmWritingCount = await client.evaluate('document.querySelectorAll(".writing-grid .writing-card[data-publisher=\\"mediumatch\\"]").length');
         assert(mmWritingCount === 2, `Writing section includes 2 MediuMatch cards (got ${mmWritingCount})`);
 
@@ -867,6 +868,15 @@ async function runTests() {
 
         await client.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/blog.html` });
         await sleep(800);
+        assert(await client.evaluate('document.querySelector(".blog-card:not(.is-hidden)").getAttribute("href") === "wishlist-shops.html"'), 'Wishlist article is featured on the blog');
+        await client.evaluate('document.querySelector(".blog-card[href*=wishlist-shops]").click()');
+        await sleep(500);
+        assert(await client.evaluate(`document.querySelector('article img').naturalWidth > 0 &&
+            document.querySelector('article a[href="https://wishlist-shops.vercel.app/"]') &&
+            !!document.querySelector('article a[href="https://github.com/lazargugleta/idealo-wishlist-shops"]')`), 'Wishlist article shows the extension and links to the demo and source');
+        assertZeroErrors('wishlist article');
+        await client.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/blog.html` });
+        await sleep(500);
         const blogHeading = await client.evaluate('document.querySelector("h1").textContent.trim()');
         assert(blogHeading === 'Blog', `Blog page heading is "${blogHeading}" (expected "Blog")`);
 
@@ -886,7 +896,7 @@ async function runTests() {
         await client.evaluate(`document.getElementById('blog-reset-filters').click()`);
         assert(await client.evaluate(`document.getElementById('article-search').value === '' &&
             location.search === '?ref=portfolio' && !location.hash &&
-            document.getElementById('pagination-info').textContent.includes('of 90 articles')`),
+            document.getElementById('pagination-info').textContent.includes('of 91 articles')`),
             'Reset clears the search and filters and preserves unrelated URL parameters');
 
         const blogCardsCount = await client.evaluate('document.querySelectorAll(".blog-card").length');
@@ -1034,7 +1044,7 @@ async function runTests() {
         await client.evaluate(`document.querySelector('.filter-chip-profile[data-profile="all"]').click()`);
         await sleep(200);
         const resetProfileInfo = await client.evaluate('document.getElementById("pagination-info").textContent');
-        assert(resetProfileInfo.includes('of 90 articles'), `Resetting profile filter restores 90 articles (got "${resetProfileInfo}")`);
+        assert(resetProfileInfo.includes('of 91 articles'), `Resetting profile filter restores 91 articles (got "${resetProfileInfo}")`);
 
         // Test Smart Sorting Mechanisms
         await client.evaluate(`(() => {
@@ -1047,7 +1057,7 @@ async function runTests() {
             const first = document.querySelector('.blog-card:not(.is-hidden)');
             return first ? first.getAttribute('data-date') : null;
         })()`);
-        assert(newestFirstDate === '2026-10', `Newest sort places 2026-10 articles first (got "${newestFirstDate}")`);
+        assert(newestFirstDate === '2026-12', `Newest sort places 2026-12 articles first (got "${newestFirstDate}")`);
 
         await client.evaluate(`(() => {
             const select = document.getElementById('blog-sort-select');
@@ -1088,7 +1098,7 @@ async function runTests() {
         assert(await client.evaluate(`(() => {
             document.querySelector('[data-topic="browser-automation"]').click();
             return !location.hash && document.querySelector('[data-topic="all"]').getAttribute('aria-pressed') === 'true' &&
-                document.getElementById('pagination-info').textContent.includes('of 90 articles') &&
+                document.getElementById('pagination-info').textContent.includes('of 91 articles') &&
                 document.getElementById('blog-sort-select').value === 'title';
         })()`), 'Clicking the active topic restores all articles and preserves title sort');
 
@@ -1138,7 +1148,7 @@ async function runTests() {
         assert(await client.evaluate('document.activeElement.matches(\'.filter-chip-profile[data-profile="all"]\')'), 'Reset returns keyboard focus to visible All publisher control');
         await sleep(200);
         const postResetInfo = await client.evaluate('document.getElementById("pagination-info").textContent');
-        assert(postResetInfo.includes('of 90 articles'), `Empty state reset button restores all 90 articles (got "${postResetInfo}")`);
+        assert(postResetInfo.includes('of 91 articles'), `Empty state reset button restores all 91 articles (got "${postResetInfo}")`);
 
         const blogActive = await client.evaluate(`
             (() => {
@@ -1274,7 +1284,7 @@ async function runTests() {
         }
         await client.evaluate(`document.querySelector('main a[href="/blog.html"]').click()`);
         await sleep(400);
-        assert(await client.evaluate('location.pathname === "/blog.html" && document.querySelectorAll(".blog-card").length === 90'), 'Nested 404 recovery opens working blog');
+        assert(await client.evaluate('location.pathname === "/blog.html" && document.querySelectorAll(".blog-card").length === 91'), 'Nested 404 recovery opens working blog');
 
         console.log('\n--- Test 10: Cumulative Suite Integrity ---');
         assertZeroErrors('all combined interactions and page transitions');
