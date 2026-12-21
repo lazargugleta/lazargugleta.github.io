@@ -874,6 +874,8 @@ async function runTests() {
         assert(await client.evaluate(`document.querySelector('article img').naturalWidth > 0 &&
             document.querySelector('article a[href="https://wishlist-shops.vercel.app/"]') &&
             !!document.querySelector('article a[href="https://github.com/lazargugleta/idealo-wishlist-shops"]')`), 'Wishlist article shows the extension and links to the demo and source');
+        assert(await client.evaluate(`!!document.querySelector('article a[href="https://addons.mozilla.org/en-US/firefox/addon/merkzettel-shopvergleich/"]') &&
+            !!document.querySelector('article a[href="https://microsoftedge.microsoft.com/addons/detail/merkzettel-%C2%B7-shopvergleic/fhgpkejjgofgaiamcakakfhdoihmgbkh"]')`), 'Wishlist article links to both official store listings');
         assertZeroErrors('wishlist article');
         await client.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/blog.html` });
         await sleep(500);
