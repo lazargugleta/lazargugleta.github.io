@@ -64,7 +64,7 @@
                 clearTimeout(themeAnimTimeout);
                 themeAnimTimeout = setTimeout(function () {
                     themeToggleBtn.classList.remove('anim-put-out-light', 'anim-take-light-in');
-                }, 220);
+                }, 130);
             }
 
             setStorage(STORAGE_KEY, nextTheme);

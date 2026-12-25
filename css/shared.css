@@ -319,7 +319,7 @@ a {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     overflow: visible;
-    transition: transform 160ms ease, border-color 160ms ease, color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    transition: transform 60ms ease, border-color 60ms ease, color 60ms ease, background-color 60ms ease, box-shadow 60ms ease;
 }
 
 .theme-toggle:hover {
@@ -353,7 +353,7 @@ a {
     border: 2px solid rgba(251, 191, 36, 0.9);
     box-shadow: 0 0 16px 3px rgba(251, 191, 36, 0.7), inset 0 0 12px rgba(251, 191, 36, 0.6);
     background: radial-gradient(circle, rgba(254, 240, 138, 0.95) 0%, rgba(251, 191, 36, 0.6) 45%, transparent 70%);
-    animation: putOutLightFlare 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: putOutLightFlare 0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes putOutLightFlare {
@@ -379,7 +379,7 @@ a {
     border: 1.5px solid rgba(147, 197, 253, 0.85);
     box-shadow: 0 0 20px 4px rgba(59, 130, 246, 0.55), inset 0 0 12px rgba(147, 197, 253, 0.4);
     background: radial-gradient(circle, rgba(224, 242, 254, 0.85) 0%, rgba(59, 130, 246, 0.6) 50%, transparent 75%);
-    animation: takeLightInVortex 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: takeLightInVortex 0.12s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes takeLightInVortex {
@@ -409,7 +409,7 @@ a {
     width: 14px;
     height: 14px;
     position: absolute;
-    transition: opacity 80ms ease, transform 100ms ease;
+    transition: opacity 60ms ease, transform 60ms ease;
 }
 
 /* Theme colors change at once. site.js sets this class only during the switch. */
