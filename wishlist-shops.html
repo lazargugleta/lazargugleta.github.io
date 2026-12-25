@@ -25,6 +25,7 @@
     <meta property="og:description" content="I used AI to build Wishlist Shops, a browser extension that shows which shops sell the items on my list. Then I found a reason to pay €1 more for a bottle.">
     <meta property="og:type" content="article">
     <meta property="article:published_time" content="2026-12-15">
+    <meta property="article:modified_time" content="2026-12-25">
     <meta property="og:url" content="https://www.lazargugleta.com/wishlist-shops">
     <meta property="og:image" content="https://www.lazargugleta.com/src/wishlist-shops.png">
     <meta property="og:image:alt" content="Perfumes on a sample wishlist with prices including delivery">
@@ -41,7 +42,7 @@
     <link rel="manifest" href="site.webmanifest?v=5">
     <title>How My Perfume Obsession Turned Into an Open-Source Project | Lazar Gugleta</title>
     <link rel="stylesheet" href="css/shared.css?v=28">
-    <link rel="stylesheet" href="css/post.css?v=1">
+    <link rel="stylesheet" href="css/post.css?v=2">
     <script defer src="/stats/script.js" data-website-id="b1072aaa-dc47-4a89-acb9-a5509979ef45" data-domains="www.lazargugleta.com"></script>
 </head>
 <body>
@@ -80,7 +81,7 @@
     <main id="main" class="container">
         <article class="post">
             <header>
-                <p class="byline"><a href="blog.html">Blog</a> &nbsp;/&nbsp; Lazar Gugleta &nbsp;·&nbsp; <time datetime="2026-12-15">15 December 2026</time></p>
+                <p class="byline"><a href="blog.html">Blog</a> &nbsp;/&nbsp; Lazar Gugleta &nbsp;·&nbsp; <time datetime="2026-12-15">15 December 2026</time> &nbsp;·&nbsp; Updated <time datetime="2026-12-25">25 December 2026</time></p>
                 <h1>How My Perfume Obsession Turned Into an Open-Source Project</h1>
             </header>
 
@@ -90,22 +91,22 @@
 
             <p>Open Aquatica. Check who sells it. Go back. Open Azul. Check the shipping. Wait, what did the first shop charge again?</p>
 
-            <p>I wanted the seller’s name right under the price. And if I could see the names, I could group the list by shop. So I sent a screenshot to AI and asked it to look for an extension that did this. I added one line at the end.</p>
+            <p>All I wanted was the seller’s name under each price. So I sent a screenshot to AI and asked it to look for an extension that did this. I added one line at the end.</p>
 
             <blockquote>“If there is no such thing can you build me one”</blockquote>
 
-            <p>That’s how I started building <a href="https://wishlist-shops.vercel.app/">Wishlist Shops</a> with AI.</p>
+            <p>That’s how I started building <a href="https://wishlist-shops.vercel.app/">Wishlist Shops</a>, a free browser extension that shows who sells each item and works out the cheapest way to buy the ones you pick.</p>
 
             <figure>
                 <a href="src/wishlist-shops.png"><img src="src/wishlist-shops.png" width="1520" height="923" alt="Wishlist Shops shows Iris at Duftgarten for €30.90 delivered and Ambra at Parfumhaus for €27.90 delivered. Both bottles are selected."></a>
-                <figcaption>My missing column ended up underneath each bottle. The products, shops and prices in this example are fictional.</figcaption>
+                <figcaption>The seller’s name, right where I wanted it. The products, shops and prices in this example are fictional.</figcaption>
             </figure>
 
-            <h2>Which bottle would you pay more for?</h2>
+            <h2>Why I’d pay €1 more</h2>
 
-            <p>Take the two selected bottles above. If I buy each from the shop with the lowest delivered price, Iris costs €30.90 and Ambra costs €27.90. That’s <strong>€58.80</strong> in two parcels.</p>
+            <p>Take the two selected bottles above. Buy each one where it’s cheapest and you get two parcels, two shipping fees and a total of <strong>€58.80</strong>.</p>
 
-            <p>Now look at the offer I’d have thrown away. Duftgarten also sells Ambra, for €25 instead of €24. Iris costs €26 there. In this example, the shop offers free shipping from €50.</p>
+            <p>But Duftgarten sells both. Its Ambra costs €25 instead of €24, which looks like the worse deal. Except that the shop ships free from €50, and that extra euro comes with an order big enough to qualify.</p>
 
             <table>
                 <caption>Two ways to buy the same bottles</caption>
@@ -116,32 +117,32 @@
                 </tbody>
             </table>
 
-            <p>Spend an extra euro on Ambra and the order gets <strong>€7.80 cheaper</strong>. If I’d kept only the cheapest seller for each perfume, the calculator would never have seen that option.</p>
+            <p>Pay €1 more for the bottle and the order gets <strong>€7.80 cheaper</strong>. The lowest price on each item doesn’t always give you the lowest total. You have to compare whole baskets.</p>
 
-            <details>
-                <summary>What if free shipping starts at €52?</summary>
-                <p>Duftgarten charges €4.90 for delivery again, bringing the order to €55.90. And there’s a tie. Parfumhaus sells Iris for €28 and Ambra for €24, plus €3.90 shipping. That’s also €55.90. Now I’d pick whichever shop can get it here sooner.</p>
-            </details>
+            <p>You can try this in the <a href="https://wishlist-shops.vercel.app/">interactive demo</a>. It starts with headphones, a perfume and a camera, and a saving of €13.90. Untick the perfume and nothing changes. Untick the camera and the saving disappears, because the headphones alone don’t reach that shop’s free shipping.</p>
 
-            <h2>What happens when I refresh?</h2>
+            <h2>From one request to the next</h2>
 
-            <p>I’d spent all this time thinking about prices. But what good is a carefully chosen shortlist if a refresh wipes it out? I also didn’t want to type the same shipping rule into every wishlist. So the extension remembers my picks per list and my shipping rules per shop on that site.</p>
+            <p>The <a href="https://github.com/lazargugleta/idealo-wishlist-shops/commits/main">commit history</a> shows how fast it grew. The first commit is from 11:45 on a Tuesday. By 12:06 the basket calculator was in. By 12:33 the extension remembered my picks and each shop’s shipping rules.</p>
 
-            <p>That’s the part of building with AI I like most. I could ask AI for one small change, try it on my actual list, and come back with a better question. Once I could group items by shop, the next request was obvious. If I’m buying five things from one shop, why am I still opening five tabs by hand?</p>
+            <p>That’s the part of building with AI I like most. I could ask for one small change, try it on my actual list and come back with a better question. If I’m buying five things from one shop, why am I still opening five tabs by hand? So now it opens them together. A few days later came a helper that tries to put them in the shop’s cart. It never places the order.</p>
 
-            <p>For the maths, I wanted a way to catch a convincing wrong answer. On small test baskets we can try every combination of shops and compare the result with <a href="https://github.com/lazargugleta/idealo-wishlist-shops/blob/main/extension/basket.js">the calculator</a>. The <a href="https://github.com/lazargugleta/idealo-wishlist-shops/blob/main/test/basket.cjs">test suite</a> does that 400 times. Large baskets have a time limit, so the extension can return the best combination it found before time ran out.</p>
+            <p>For the maths, I wanted a way to catch a convincing wrong answer. So the <a href="https://github.com/lazargugleta/idealo-wishlist-shops/blob/main/test/basket.cjs">test suite</a> makes up 400 small baskets, tries every possible combination of shops for each, and checks that <a href="https://github.com/lazargugleta/idealo-wishlist-shops/blob/main/extension/basket.js">the calculator</a> finds the same lowest total. Big baskets have too many combinations for that. There, the calculator stops after a time limit and tells you it’s showing the best it found.</p>
 
-            <h2>One feature I nearly built twice</h2>
+            <h2>Someone had already built part of it</h2>
 
-            <p>When I started looking at other sites, I had a suspicion that Geizhals could already do this. <a href="https://blog.geizhals.at/2019/05/20/smart-shopping-mit-geizhals-teil-2/">It can</a>. If you want to buy your whole list, try its built-in comparison first. The extension lets me take those results and ask a smaller question. What if I only want these two items today?</p>
+            <p>When I started looking at other sites, I suspected that Geizhals could already compare a whole list. <a href="https://blog.geizhals.at/2019/05/20/smart-shopping-mit-geizhals-teil-2/">It can</a>, and if you want to buy everything on your list there, use that first.</p>
 
-            <p>Wishlist Shops works on idealo.at, idealo.de, Geizhals.at, Geizhals.de and Amazon.de. I tested the German idealo scan and German Geizhals calculation with sample pages. On Amazon, a price can appear without a seller or a delivery charge. I leave those gaps for you to fill in. Otherwise the calculator would quietly turn “I don’t know” into “free.”</p>
+            <p>So on Geizhals, the extension doesn’t repeat the search. It takes those results and answers a smaller question. What if I only want these two items today?</p>
 
-            <p>There’s a limit on the idealo side, too. Its <a href="https://www.idealo.at/legal/agb">Austrian</a> and <a href="https://www.idealo.de/legal/agb">German terms</a> prohibit automated access under section 10.2. The extension’s idealo scan requests product pages automatically, so get permission before using it. The demo runs entirely on sample offers.</p>
+            <h2>Before you install it</h2>
 
-            <h2>Try it with the perfume left out</h2>
-
-            <p>Open the <a href="https://wishlist-shops.vercel.app/">interactive demo</a> and untick the perfume. The saving stays at €13.90. Now untick the camera. The saving disappears. Together, the headphones and camera clear one shop’s €300 free shipping threshold. Neither does on its own.</p>
+            <ul>
+                <li><strong>Sites.</strong> It works with wishlists on idealo.at, idealo.de, Geizhals.at, Geizhals.de and Amazon.de. I’ve tested idealo.de and the Geizhals.de comparison only with sample pages. The buttons are in German.</li>
+                <li><strong>idealo.</strong> The scan there requests product pages automatically. Section 10.2 of idealo’s <a href="https://www.idealo.at/legal/agb">Austrian</a> and <a href="https://www.idealo.de/legal/agb">German</a> terms prohibits automated access, so get permission before you use it.</li>
+                <li><strong>Amazon.</strong> A list can show a price without a seller or a delivery charge. The extension leaves those gaps for you to fill in, so “I don’t know” never quietly becomes “free.”</li>
+                <li><strong>Browsers.</strong> Firefox and Edge install it from their stores. Chrome needs a manual download.</li>
+            </ul>
 
             <p>I started with a list of 69 perfumes. The most useful thing I built was a way to decide what to do with two of them.</p>
 
@@ -152,6 +153,39 @@
                 <a href="https://wishlist-shops.vercel.app/">Try the demo</a> &nbsp;·&nbsp; <a href="https://github.com/lazargugleta/idealo-wishlist-shops/releases/latest">Manual downloads</a>
             </aside>
         </article>
+
+        <aside class="newsletter" aria-labelledby="newsletter-title">
+            <div class="newsletter-copy">
+                <h2 id="newsletter-title" class="newsletter-heading">The next article, in your inbox.</h2>
+                <p>New writing on data engineering and AI security.</p>
+            </div>
+            <div class="newsletter-signup">
+                <form action="https://www.lazargugleta.com/.netlify/functions/newsletter" method="post" aria-describedby="newsletter-consent">
+                    <fieldset class="newsletter-fields">
+                        <legend class="newsletter-label">Newsletter signup</legend>
+                        <label class="newsletter-label" for="newsletter-email">Email address</label>
+                        <input id="newsletter-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" pattern=".+@.+\..+" title="Use an address such as you@example.com" required>
+                        <input type="hidden" name="consent" value="yes">
+                        <div class="newsletter-label" aria-hidden="true">
+                            <label for="newsletter-website">Leave this field empty</label>
+                            <input id="newsletter-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+                        <button class="newsletter-submit" type="submit">Subscribe</button>
+                    </fieldset>
+                </form>
+                <p id="newsletter-consent" class="newsletter-note">By subscribing, you agree to receive new writing by email.</p>
+                <div class="newsletter-toast" role="status" aria-live="polite"></div>
+            </div>
+        </aside>
+
+        <section id="read-next" class="read-next" aria-labelledby="read-next-title">
+            <h2 id="read-next-title">Read next</h2>
+            <ul>
+                <li><a target="_blank" rel="noopener" href="https://www.octoparse.com/blog/guide-to-browser-automation">Guide to Browser Automation</a> <span>Octoparse</span></li>
+                <li><a target="_blank" rel="noopener" href="https://chat4data.ai/blog/use-claude-mcp-for-web-scraping">Use Claude MCP for Web Scraping</a> <span>Chat4Data</span></li>
+                <li><a target="_blank" rel="noopener" href="https://medium.com/towards-artificial-intelligence/why-polars-destroys-pandas-in-all-possible-ways-for-data-scientists-cea244fedd53?sk=40a845fb81afbd5cb9e562cb15994635">Why Polars Destroys Pandas in All Possible Ways</a> <span>Medium</span></li>
+            </ul>
+        </section>
 
         <footer class="footer">
             <span>Copyright 2026 Lazar Gugleta &bull; built in Vienna</span>
