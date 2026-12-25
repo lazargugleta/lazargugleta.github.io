@@ -64,11 +64,14 @@
                 clearTimeout(themeAnimTimeout);
                 themeAnimTimeout = setTimeout(function () {
                     themeToggleBtn.classList.remove('anim-put-out-light', 'anim-take-light-in');
-                }, 650);
+                }, 220);
             }
 
             setStorage(STORAGE_KEY, nextTheme);
+            document.documentElement.classList.add('theme-switching');
             applyTheme(nextTheme);
+            void document.body.offsetHeight; // apply the new colors before transitions return
+            document.documentElement.classList.remove('theme-switching');
         });
     }
 

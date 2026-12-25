@@ -138,7 +138,12 @@
             nightTooltip.classList.remove('is-visible');
         }
 
-        function playSwitchSound(isOn) {
+        function playSwitchSound(isOn, isDeferred) {
+            // The first AudioContext can block the page for 500 ms, so let the light change first
+            if (!audioCtx && !isDeferred) {
+                setTimeout(playSwitchSound, 100, isOn, true);
+                return;
+            }
             try {
                 const ctx = getAudioContext();
                 if (!ctx) return;
@@ -214,7 +219,7 @@
                 clearTimeout(lampPullTimeout);
                 lampPullTimeout = setTimeout(function () {
                     lampPullChain.classList.remove('is-pulling');
-                }, 550);
+                }, 220);
             }
 
             // If currently in light mode, notify user it only works in dark mode
@@ -249,9 +254,7 @@
                 if (themeBtn && document.documentElement.classList.contains('light')) {
                     themeBtn.click();
                 }
-                setTimeout(function () {
-                    setLampState(true, true);
-                }, 100);
+                setLampState(true, true);
             });
         }
 

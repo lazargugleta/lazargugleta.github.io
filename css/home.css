@@ -593,7 +593,7 @@
             box-shadow: var(--shadow-sm);
             cursor: pointer;
             white-space: nowrap;
-            transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+            transition: transform 160ms ease, box-shadow 80ms ease, border-color 80ms ease, background-color 80ms ease, color 80ms ease;
         }
 
         .writing-archive-link {
@@ -691,7 +691,7 @@
         .writing-lamp-svg {
             display: block;
             overflow: visible;
-            transition: filter 350ms ease;
+            transition: filter 80ms ease;
         }
 
         .lamp-ceiling-wire {
@@ -724,30 +724,30 @@
 
         .lamp-reflector {
             fill: url(#lampReflectorOff);
-            transition: fill 350ms ease;
+            transition: fill 80ms ease;
         }
 
         .lamp-bulb {
             fill: #475569;
             opacity: 0.6;
-            transition: fill 350ms ease, opacity 350ms ease, filter 350ms ease;
+            transition: fill 80ms ease, opacity 80ms ease, filter 80ms ease;
         }
 
         .lamp-filament {
             fill: #475569;
             opacity: 0.4;
-            transition: fill 350ms ease, opacity 350ms ease;
+            transition: fill 80ms ease, opacity 80ms ease;
         }
 
         .lamp-light-beam {
             opacity: 0;
             pointer-events: none;
-            transition: opacity 350ms cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 80ms ease;
         }
 
         .lamp-rim-trim {
             stroke: #b45309;
-            transition: stroke 350ms ease, filter 350ms ease;
+            transition: stroke 80ms ease, filter 80ms ease;
         }
 
         .pull-eyelet {
@@ -764,12 +764,12 @@
 
         .pull-knob {
             fill: #d97706;
-            transition: fill 200ms ease;
+            transition: fill 80ms ease;
         }
 
         .pull-knob-tip {
             fill: #92400e;
-            transition: fill 200ms ease;
+            transition: fill 80ms ease;
         }
 
         /* Pull Switch Physics & Mechanical Lever Action */
@@ -801,11 +801,11 @@
         }
 
         .lamp-pull-cord.is-pulling .lamp-lever-arm {
-            animation: lever-dip 520ms cubic-bezier(0.2, 1, 0.35, 1) forwards !important;
+            animation: lever-dip 200ms cubic-bezier(0.2, 1, 0.35, 1) forwards !important;
         }
 
         .lamp-pull-cord.is-pulling .lamp-chain-pull {
-            animation: cord-pull 520ms cubic-bezier(0.2, 1, 0.35, 1) forwards !important;
+            animation: cord-pull 200ms cubic-bezier(0.2, 1, 0.35, 1) forwards !important;
         }
 
         @keyframes lever-dip {
@@ -940,7 +940,7 @@
             -webkit-mask-composite: source-in;
             mask-composite: intersect;
             opacity: 0;
-            transition: opacity 450ms cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 80ms ease;
             mix-blend-mode: screen;
             z-index: 2;
         }
@@ -1056,7 +1056,7 @@
             background: var(--bg-soft);
             margin-bottom: 16px;
             box-shadow: var(--shadow-md);
-            transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
+            transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 80ms ease, box-shadow 80ms ease;
         }
 
         .writing-featured:hover {
@@ -1126,7 +1126,7 @@
             object-fit: cover;
             border-radius: 8px;
             box-shadow: var(--shadow-sm);
-            transition: transform 300ms ease, filter 300ms ease;
+            transition: transform 300ms ease, filter 80ms ease;
         }
 
         .writing-featured:hover .writing-preview img {
@@ -1153,7 +1153,7 @@
             min-height: 160px;
             box-shadow: var(--shadow-sm);
             text-decoration: none;
-            transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 220ms ease, box-shadow 220ms ease;
+            transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 80ms ease, box-shadow 80ms ease;
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", "Inter", -apple-system-body, "Helvetica Neue", Helvetica, Arial, sans-serif;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
