@@ -3,9 +3,10 @@ name: Deploy Pages
 on:
   push:
     branches: ["main"]
+  pull_request: # run the checks before a merge; deploy is skipped
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -36,6 +37,7 @@ jobs:
   # Separate job (GitHub's standard layout) so the artifact is fully registered before deploy reads it
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

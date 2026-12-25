@@ -206,8 +206,6 @@
         }
 
         function triggerLampPull() {
-            if (!writingSection) return;
-
             if (lampPullChain && !isReducedMotion()) {
                 lampPullChain.classList.remove('is-pulling');
                 requestAnimationFrame(function () {
@@ -240,13 +238,6 @@
         lampBtn.addEventListener('click', function (e) {
             e.preventDefault();
             triggerLampPull();
-        });
-
-        lampBtn.addEventListener('keydown', function (e) {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                triggerLampPull();
-            }
         });
 
         if (nightSwitchBtn) {
@@ -425,43 +416,23 @@
         function triggerSplash() {
             if (splashGroup) {
                 splashGroup.setAttribute('transform', 'translate(' + impactPoint.x + ', ' + impactPoint.y + ')');
-                const ripples = splashGroup.querySelectorAll('.conduit-ripple');
-                ripples.forEach(function (r) {
-                    const anims = typeof r.getAnimations === 'function' ? r.getAnimations() : [];
+                splashGroup.querySelectorAll('.conduit-ripple, .conduit-spark').forEach(function (el) {
+                    const anims = typeof el.getAnimations === 'function' ? el.getAnimations() : [];
                     if (anims.length > 0) {
                         anims.forEach(function (a) {
                             a.currentTime = 0;
                             a.play();
                         });
                     } else {
-                        r.classList.remove('active');
+                        el.classList.remove('active');
                         requestAnimationFrame(function () {
-                            r.classList.add('active');
-                        });
-                    }
-                });
-
-                const sparks = splashGroup.querySelectorAll('.conduit-spark');
-                sparks.forEach(function (s) {
-                    const anims = typeof s.getAnimations === 'function' ? s.getAnimations() : [];
-                    if (anims.length > 0) {
-                        anims.forEach(function (a) {
-                            a.currentTime = 0;
-                            a.play();
-                        });
-                    } else {
-                        s.classList.remove('active');
-                        requestAnimationFrame(function () {
-                            s.classList.add('active');
+                            el.classList.add('active');
                         });
                     }
                 });
             }
 
-            const impactTarget = card;
-            if (impactTarget) {
-                impactTarget.classList.add('conduit-impacted');
-            }
+            if (card) card.classList.add('conduit-impacted');
         }
 
         function frame(timestamp) {

@@ -215,6 +215,23 @@ referencedAnimations.forEach(({ name, file }) => {
     );
 });
 
+console.log('\n--- 4b. Checking Asset Versions & CSS Variables ---');
+// /css and /js are cached as immutable, so a page with an old ?v= keeps an old file
+const assetVersions = {};
+htmlFiles.forEach(relPath => {
+    for (const [, file, version] of fs.readFileSync(relPath, 'utf8').matchAll(/["']\/?((?:css|js)\/[\w.-]+)\?v=(\d+)["']/g)) {
+        (assetVersions[file] ||= new Set()).add(version);
+    }
+});
+Object.entries(assetVersions).forEach(([file, versions]) => {
+    assert(versions.size === 1, `All pages use one version of ${file}: ${[...versions].join(', ')}`);
+});
+
+const styleSources = [...cssFiles, ...htmlFiles, ...jsFiles].map(file => fs.readFileSync(file, 'utf8')).join('\n');
+const definedVars = new Set([...styleSources.matchAll(/(--[\w-]+)["']?\s*[:,]/g)].map(match => match[1]));
+const undefinedVars = [...new Set([...styleSources.matchAll(/var\((--[\w-]+)\)/g)].map(match => match[1]))].filter(name => !definedVars.has(name));
+assert(undefinedVars.length === 0, `Every CSS variable is defined${undefinedVars.length ? ': ' + undefinedVars.join(', ') : ''}`);
+
 console.log('\n--- 5. Checking Responsive Asset Delivery ---');
 const responsiveImages = [
     'src/polars-vs-pandas.png',

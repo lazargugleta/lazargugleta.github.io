@@ -59,8 +59,8 @@
       }
     }
     </script>
-    <link rel="stylesheet" href="css/shared.css?v=24">
-    <link rel="stylesheet" href="css/blog.css?v=30">
+    <link rel="stylesheet" href="css/shared.css?v=25">
+    <link rel="stylesheet" href="css/blog.css?v=31">
     <script defer src="/stats/script.js" data-website-id="b1072aaa-dc47-4a89-acb9-a5509979ef45" data-domains="www.lazargugleta.com"></script>
 </head>
 <body>
@@ -319,7 +319,7 @@
                 <h2 class="blog-card-title">Why Medium Writers Are the Most Underrated Content Partners for Brands</h2>
                 <div class="blog-card-desc">Long-form readers, built-in authority, and engagement that typical influencer marketing can&#39;t match</div>
             </a>
-            <a class="blog-card" data-publisher="mediumatch" data-category="technical-writing" data-date="2026-10" data-index="20" target="_blank" rel="noopener" href="https://mediumatch.com/blog/mediuMatch-campaign-workflow">
+            <a class="blog-card" data-publisher="mediumatch" data-category="technical-writing" data-date="2026-10" data-index="20" target="_blank" rel="noopener" href="https://mediumatch.com/blog/mediumatch-campaign-workflow">
                 <div class="blog-card-top"><span class="pub-badge pub-mediumatch">MediuMatch</span><time class="blog-card-date" datetime="2026-10">Oct 2026</time></div>
                 <h2 class="blog-card-title">From Application to Article: How the MediuMatch Campaign Workflow Actually Works</h2>
                 <div class="blog-card-desc">A step-by-step walkthrough of the platform that connects brands with the right Medium writers</div>
@@ -1115,15 +1115,8 @@
                 }
 
                 rawCards.forEach(function (card) {
-                    if (visibleSet.has(card)) {
-                        card.hidden = false;
-                        card.classList.remove('is-hidden');
-                        card.style.removeProperty('display');
-                    } else {
-                        card.hidden = true;
-                        card.classList.add('is-hidden');
-                        card.style.setProperty('display', 'none', 'important');
-                    }
+                    card.hidden = !visibleSet.has(card);
+                    card.classList.toggle('is-hidden', card.hidden);
                 });
 
                 profileChips.forEach(function (chip) {

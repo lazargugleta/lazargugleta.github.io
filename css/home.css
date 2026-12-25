@@ -218,16 +218,6 @@
             z-index: 2;
         }
 
-        .hero-kicker {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro", "Inter", -apple-system-body, "Helvetica Neue", Helvetica, Arial, sans-serif;
-            font-size: 11.5px;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            color: var(--accent);
-            font-weight: 600;
-            margin-bottom: 14px;
-        }
-
         .hero-title {
             margin-bottom: 20px;
             font-size: 46px;
@@ -353,13 +343,6 @@
             transform: translateY(-1px);
         }
 
-        .chip-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent);
-        }
-
         .now-card {
             border: 1px solid var(--border);
             border-radius: 12px;
@@ -416,32 +399,12 @@
             border-top: 1px solid var(--border-soft);
         }
 
-        .section-kicker {
-            margin-bottom: 6px;
-            color: var(--accent);
-            font-size: 12px;
-            font-weight: 500;
-        }
-
         .section h2 {
             margin-bottom: 30px;
             font-size: 28px;
             line-height: 1.2;
             letter-spacing: -0.5px;
             color: var(--text);
-        }
-
-        .section-link {
-            display: inline-flex;
-            margin-top: -12px;
-            margin-bottom: 22px;
-            color: var(--accent);
-            font-size: 13px;
-            border-bottom: 1px solid transparent;
-        }
-
-        .section-link:hover {
-            border-bottom-color: var(--accent-border);
         }
 
         .timeline-event {
@@ -2287,13 +2250,6 @@
 
             .contact-handle {
                 font-size: 11px;
-            }
-        }
-
-        @media (max-width: 420px) {
-            .wrapper {
-                padding-left: 0.75rem;
-                padding-right: 0.75rem;
             }
         }
 
