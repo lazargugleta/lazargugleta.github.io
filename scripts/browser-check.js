@@ -1,7 +1,7 @@
 /**
  * Automated end-to-end browser test using Headless Chrome & Chrome DevTools Protocol.
  * Validates console errors, desktop/mobile viewports, theme switching, first-paint flash prevention,
- * lamp interaction with AudioContext reuse/cleanup, physical car translation & offscreen freeze,
+ * lamp interaction, physical car translation & offscreen freeze,
  * hero conduit scheduling (tab visibility, offscreen guard, duplicate loop prevention),
  * reduced motion coverage, and multi-page integrity.
  */
@@ -160,7 +160,6 @@ async function runTests() {
         '--no-first-run',
         '--no-default-browser-check',
         '--autoplay-policy=no-user-gesture-required',
-        '--mute-audio',
         '--window-size=1280,800'
     ];
     if (process.platform !== 'win32') {
@@ -270,46 +269,6 @@ async function runTests() {
                         isLight: document.documentElement.classList.contains('light')
                     });
                 });
-
-                // 2. AudioContext & Node Disconnect Spy
-                const OriginalAudioContext = window.AudioContext || window.webkitAudioContext;
-                if (OriginalAudioContext) {
-                    window.__audioSpy = {
-                        instancesCreated: 0,
-                        nodesCreated: 0,
-                        nodesDisconnected: 0
-                    };
-
-                    if (window.AudioNode && AudioNode.prototype) {
-                        const origDisc = AudioNode.prototype.disconnect;
-                        AudioNode.prototype.disconnect = function() {
-                            window.__audioSpy.nodesDisconnected++;
-                            return origDisc.apply(this, arguments);
-                        };
-                    }
-
-                    function SpiedAudioContext(...args) {
-                        const ctx = new OriginalAudioContext(...args);
-                        window.__audioSpy.instancesCreated++;
-
-                        const origCreateOsc = ctx.createOscillator.bind(ctx);
-                        ctx.createOscillator = function() {
-                            window.__audioSpy.nodesCreated++;
-                            return origCreateOsc();
-                        };
-
-                        const origCreateGain = ctx.createGain.bind(ctx);
-                        ctx.createGain = function() {
-                            window.__audioSpy.nodesCreated++;
-                            return origCreateGain();
-                        };
-
-                        return ctx;
-                    }
-                    SpiedAudioContext.prototype = OriginalAudioContext.prototype;
-                    window.AudioContext = SpiedAudioContext;
-                    window.webkitAudioContext = SpiedAudioContext;
-                }
             `
         });
 
@@ -488,7 +447,7 @@ async function runTests() {
         assert(await client.evaluate(`document.getElementById('theme-toggle').getAttribute('aria-pressed') === 'false'`), 'Switching back to dark clears the pressed state');
         assertZeroErrors('theme switching and reload');
 
-        console.log('\n--- Test 4: Lamp Interactions, AudioContext Reuse & Node Cleanup ---');
+        console.log('\n--- Test 4: Lamp Interactions ---');
         const lampInitLit = await client.evaluate('document.getElementById("writing").classList.contains("is-lit")');
         assert(!lampInitLit, 'Lamp is initially unlit');
         assert(await client.evaluate(`(() => {
@@ -503,26 +462,14 @@ async function runTests() {
         const lampLitAfter = await client.evaluate('document.getElementById("writing").classList.contains("is-lit")');
         assert(lampLitAfter === true, 'Lamp turns ON when cord pulled in dark mode');
 
-        // Multiple rapid pulls to test AudioContext reuse and node cleanup
+        // Multiple rapid pulls
         for (let i = 0; i < 5; i++) {
             await client.evaluate('document.getElementById("reading-lamp-btn").click()');
             await sleep(70);
         }
-        await sleep(350); // Allow all sound osc.onended callbacks to complete
+        await sleep(350); // Let the cord animation end
 
-        const audioSpy = await client.evaluate('window.__audioSpy');
-        assert(
-            audioSpy.instancesCreated === 1,
-            `AudioContext lazily created once and reused across repeated clicks (instances: ${audioSpy.instancesCreated})`
-        );
-        assert(
-            audioSpy.nodesCreated > 0,
-            `Audio oscillator and gain nodes created for mechanical click sound (created: ${audioSpy.nodesCreated})`
-        );
-        assert(
-            audioSpy.nodesDisconnected === audioSpy.nodesCreated,
-            `All audio nodes cleanly disconnected on .onended (created: ${audioSpy.nodesCreated}, disconnected: ${audioSpy.nodesDisconnected})`
-        );
+        assert(await client.evaluate('!document.getElementById("writing").classList.contains("is-lit") && !document.getElementById("lamp-pull-chain").classList.contains("is-pulling")'), 'Rapid pulls toggle the lamp once each and the cord comes to rest');
 
         // Turn lamp light off
         await client.evaluate(`
@@ -548,9 +495,11 @@ async function runTests() {
         await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });
         assert(await client.evaluate(`document.activeElement.id === 'reading-lamp-btn' && getComputedStyle(document.getElementById('lamp-night-tooltip')).visibility === 'hidden'`), 'Escape dismisses lamp tooltip and restores visible trigger focus');
 
-        await client.evaluate('document.getElementById("theme-toggle").click()');
-        await sleep(100);
-        assertZeroErrors('lamp interactions and audio');
+        await client.evaluate('document.getElementById("lamp-night-switch-btn").click()');
+        await sleep(200);
+        assert(await client.evaluate('!document.documentElement.classList.contains("light") && document.getElementById("writing").classList.contains("is-lit")'), 'Night switch changes to dark mode and turns the lamp on');
+        await client.evaluate('document.getElementById("reading-lamp-btn").click()');
+        assertZeroErrors('lamp interactions');
 
         console.log('\n--- Test 5: Car Animations - Physical Movement & Offscreen Freezing ---');
         const carTopAnimation = await client.evaluate(`
@@ -1282,6 +1231,7 @@ async function runTests() {
                 return links.every(link => link.sheet) && home.pathname === '/index.html' && blog.pathname === '/blog.html';
             })()`), 'Nested 404 loads styles and root recovery links: ' + missingPath);
             await client.evaluate('document.getElementById("theme-toggle").click()');
+            await sleep(200);
             assert(await client.evaluate('document.documentElement.classList.contains("light") === (localStorage.getItem("theme") === "light")'), 'Nested 404 theme script is functional');
         }
         await client.evaluate(`document.querySelector('main a[href="/blog.html"]').click()`);

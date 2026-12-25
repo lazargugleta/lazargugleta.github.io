@@ -90,7 +90,7 @@
     }
 
     /* -------------------------------------------------------------
-     * 2. Reading Lamp Controller (Lazy AudioContext & Resource Release)
+     * 2. Reading Lamp Controller
      * ------------------------------------------------------------- */
     function initLamp() {
         const writingSection = document.getElementById('writing');
@@ -101,22 +101,8 @@
 
         if (!writingSection || !lampBtn) return;
 
-        let audioCtx = null;
         let nightTooltipTimeout = null;
         let lampPullTimeout = null;
-
-        function getAudioContext() {
-            if (!audioCtx) {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (AudioCtx) {
-                    audioCtx = new AudioCtx();
-                }
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            return audioCtx;
-        }
 
         function showNightTooltip() {
             if (!nightTooltip) return;
@@ -138,64 +124,7 @@
             nightTooltip.classList.remove('is-visible');
         }
 
-        function playSwitchSound(isOn, isDeferred) {
-            // The first AudioContext can block the page for 500 ms, so let the light change first
-            if (!audioCtx && !isDeferred) {
-                setTimeout(playSwitchSound, 100, isOn, true);
-                return;
-            }
-            try {
-                const ctx = getAudioContext();
-                if (!ctx) return;
-                const now = ctx.currentTime;
-
-                // Crisp mechanical click impulse
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = isOn ? 'triangle' : 'sine';
-                osc.frequency.setValueAtTime(isOn ? 1400 : 900, now);
-                osc.frequency.exponentialRampToValueAtTime(140, now + 0.024);
-
-                gain.gain.setValueAtTime(0.12, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.024);
-
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.onended = function () {
-                    try {
-                        osc.disconnect();
-                        gain.disconnect();
-                    } catch (e) {}
-                };
-                osc.start(now);
-                osc.stop(now + 0.024);
-
-                // Rebound spring click
-                const osc2 = ctx.createOscillator();
-                const gain2 = ctx.createGain();
-                osc2.type = 'sine';
-                osc2.frequency.setValueAtTime(isOn ? 750 : 500, now + 0.032);
-                osc2.frequency.exponentialRampToValueAtTime(90, now + 0.055);
-
-                gain2.gain.setValueAtTime(0.05, now + 0.032);
-                gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-
-                osc2.connect(gain2);
-                gain2.connect(ctx.destination);
-                osc2.onended = function () {
-                    try {
-                        osc2.disconnect();
-                        gain2.disconnect();
-                    } catch (e) {}
-                };
-                osc2.start(now + 0.032);
-                osc2.stop(now + 0.055);
-            } catch (e) {
-                // AudioContext unavailable or blocked by autoplay policy, silent fallback
-            }
-        }
-
-        function setLampState(isLit, playSound) {
+        function setLampState(isLit) {
             const isLight = document.documentElement.classList.contains('light');
             // Reading light strictly works only in dark mode (at night)
             if (isLit && isLight) {
@@ -205,9 +134,6 @@
             lampBtn.setAttribute('aria-checked', isLit ? 'true' : 'false');
             lampBtn.setAttribute('title', isLit ? 'Pull cord to turn off reading lamp' : 'Pull cord to turn on reading lamp');
             setStorage(LAMP_STORAGE_KEY, isLit ? '1' : '0');
-            if (playSound) {
-                playSwitchSound(isLit);
-            }
         }
 
         function triggerLampPull() {
@@ -224,20 +150,19 @@
 
             // If currently in light mode, notify user it only works in dark mode
             if (document.documentElement.classList.contains('light')) {
-                playSwitchSound(false);
                 showNightTooltip();
                 return;
             }
 
             hideNightTooltip();
             const isLit = !writingSection.classList.contains('is-lit');
-            setLampState(isLit, true);
+            setLampState(isLit);
         }
 
         // Restore initial lamp state
         const savedLamp = getStorage(LAMP_STORAGE_KEY, '0');
         if (savedLamp === '1' && !document.documentElement.classList.contains('light')) {
-            setLampState(true, false);
+            setLampState(true);
         }
 
         lampBtn.addEventListener('click', function (e) {
@@ -252,9 +177,14 @@
                 hideNightTooltip();
                 const themeBtn = document.getElementById('theme-toggle');
                 if (themeBtn && document.documentElement.classList.contains('light')) {
+                    // The theme can change one frame later, inside a view transition
+                    window.addEventListener('themechange', function () {
+                        setLampState(true);
+                    }, { once: true });
                     themeBtn.click();
+                } else {
+                    setLampState(true);
                 }
-                setLampState(true, true);
             });
         }
 
@@ -275,7 +205,7 @@
         // Automatically turn off lamp if user switches to light theme
         window.addEventListener('themechange', function (e) {
             if (e.detail && e.detail.isLight) {
-                setLampState(false, false);
+                setLampState(false);
             }
         });
     }

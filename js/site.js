@@ -50,8 +50,7 @@
 
         let themeAnimTimeout = null;
 
-        themeToggleBtn.addEventListener('click', function (e) {
-            e.preventDefault();
+        function switchTheme() {
             const currentIsLight = document.documentElement.classList.contains('light');
             const nextTheme = currentIsLight ? 'dark' : 'light';
 
@@ -64,7 +63,7 @@
                 clearTimeout(themeAnimTimeout);
                 themeAnimTimeout = setTimeout(function () {
                     themeToggleBtn.classList.remove('anim-put-out-light', 'anim-take-light-in');
-                }, 130);
+                }, 380);
             }
 
             setStorage(STORAGE_KEY, nextTheme);
@@ -72,6 +71,17 @@
             applyTheme(nextTheme);
             void document.body.offsetHeight; // apply the new colors before transitions return
             document.documentElement.classList.remove('theme-switching');
+        }
+
+        themeToggleBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            if (isReducedMotion() || !document.startViewTransition) {
+                switchTheme();
+                return;
+            }
+            // Cross-fade the whole page. "ready" rejects when a new click skips this fade.
+            document.startViewTransition(switchTheme).ready.catch(function () {});
         });
     }
 
