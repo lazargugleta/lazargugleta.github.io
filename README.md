@@ -4,7 +4,7 @@ Personal portfolio website and engineering blog for Lazar Gugleta, Data Architec
 
 ## Overview
 
-- **Live Site**: [https://lazargugleta.github.io/](https://lazargugleta.github.io/)
+- **Live Site**: [https://www.lazargugleta.com/](https://www.lazargugleta.com/)
 - **Tech Stack**: Vanilla HTML5, CSS3 (oklch colors & dynamic themes), Vanilla JavaScript, GitHub Pages.
 - **Design Philosophy**: Typography-first, clean aesthetics, subtle gradients, high legibility, and zero heavy framework bloat.
 

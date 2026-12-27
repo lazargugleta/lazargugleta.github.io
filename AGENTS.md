@@ -7,7 +7,7 @@
 
 ## Deployment & CI/CD Guidelines
 - **GitHub Pages Workflow**: Use explicit GitHub Actions workflows (`.github/workflows/pages.yml`) for deployment to prevent `deployment_queued` timeouts.
-- **Two hosts**: `node scripts/stage-site.js` builds `_site`. GitHub Pages and the Netlify mirror (`netlify.toml`) both publish it. Netlify functions are in `netlify/`.
+- **Two hosts**: `node scripts/stage-site.js` builds `_site`. GitHub Pages and the Netlify mirror (`netlify.toml`) both publish it. Netlify functions are in `netlify/`. The GitHub Pages custom domain is `www.lazargugleta.com`, so `lazargugleta.github.io` redirects to Netlify, which serves all visitors.
 - **Delivery**: Push completed changes to a PR branch and merge the tested revision into `main` when checks pass. No extra confirmation is needed. The PR runs the build. The merge triggers deployment.
 
 ## Browser Test Runner
