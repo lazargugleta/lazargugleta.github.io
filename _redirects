@@ -5,3 +5,6 @@ https://lazargugleta.com/* https://www.lazargugleta.com/:splat 301!
 # so tailnet devices get no Chrome "local network access" prompt.
 /stats/script.js  https://mediumatch.tail292e54.ts.net/script.js  200!
 /stats/api/send   https://mediumatch.tail292e54.ts.net/api/send   200!
+
+# lazargugleta.github.io redirects here, so keep the old Wordle solver page link working
+/wordlesolverall/*  https://share.streamlit.io/lazargugleta/wordlesolverall/wordlesolver.py  302
