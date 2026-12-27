@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        if (location.protocol === "http:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
+            location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+        }
+    </script>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem("theme") === "light") {
+                    document.documentElement.classList.add("light");
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="My player jumped into the middle of the House of Cards opening titles. The reason was a wrong database entry, a different cut and a clock that was 45 seconds off.">
+    <meta name="author" content="Lazar Gugleta">
+    <meta property="og:title" content="Stremio Skipped Half the Intro, So I Fixed It">
+    <meta property="og:description" content="My player jumped into the middle of the House of Cards opening titles. The reason was a wrong database entry, a different cut and a clock that was 45 seconds off.">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-12-27">
+    <meta property="og:url" content="https://www.lazargugleta.com/stremio-skip-intro">
+    <meta property="og:image" content="https://www.lazargugleta.com/src/stremio-skip-intro.png">
+    <meta property="og:image:alt" content="A video player with a Skip Intro button over the title card of the film Spring">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#171923" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+    <link rel="canonical" href="https://www.lazargugleta.com/stremio-skip-intro">
+    <link rel="alternate" type="application/rss+xml" title="Lazar Gugleta - Blog" href="https://www.lazargugleta.com/feed.xml">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=5">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=5">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+    <link rel="alternate icon" href="favicon.ico?v=5" sizes="any">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
+    <link rel="manifest" href="site.webmanifest?v=5">
+    <title>Stremio Skipped Half the Intro, So I Fixed It | Lazar Gugleta</title>
+    <link rel="stylesheet" href="css/shared.css?v=28">
+    <link rel="stylesheet" href="css/post.css?v=2">
+    <script defer src="/stats/script.js" data-website-id="b1072aaa-dc47-4a89-acb9-a5509979ef45" data-domains="www.lazargugleta.com"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="index.html#top">
+                <span class="brand-mark">lg</span>
+                <span class="brand-name">Lazar Gugleta</span>
+            </a>
+            <button id="menu-toggle" aria-controls="primary-navigation" class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" title="Menu">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M2 4.5h12M2 8h12M2 11.5h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+                </svg>
+            </button>
+            <nav class="nav" id="primary-navigation" aria-label="Main navigation">
+                <a href="index.html#top">Home</a>
+                <a href="index.html#timeline">Timeline</a>
+                <a href="blog.html" class="active" aria-current="location">Blog</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Light theme" aria-pressed="false" title="Toggle color theme">
+                <span class="theme-fx-wave" aria-hidden="true"></span>
+                <svg class="theme-icon-moon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M13.75 10.25A6 6 0 017.75 2a6 6 0 106 8.25z" fill="currentColor"></path>
+                </svg>
+                <svg class="theme-icon-sun" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4"></circle>
+                    <path d="M8 1.4v1.8M8 12.8v1.8M12.6 8h1.8M1.6 8h1.8M11.25 4.75l1.25-1.25M3.5 12.5l1.25-1.25M11.25 11.25l1.25 1.25M3.5 3.5l1.25 1.25" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <article class="post">
+            <header>
+                <p class="byline"><a href="blog.html">Blog</a> &nbsp;/&nbsp; Lazar Gugleta &nbsp;·&nbsp; <time datetime="2026-12-27">27 December 2026</time></p>
+                <h1>Stremio Skipped Half the Intro, So I Fixed It</h1>
+            </header>
+
+            <p>There are two good ways to handle a TV intro. Skip it or watch it. My player had found a third.</p>
+
+            <p>I was watching <em>House of Cards</em> in Stremio with a community plugin that skips intros. It would jump, land in the middle of the opening titles, count down again, and jump a second time. So I told AI what I was seeing.</p>
+
+            <blockquote>“it does not correctly skip it, the intro, it halves it”</blockquote>
+
+            <p>I asked for a reason and a fix. I ended up with <a href="https://stremio-skip-intro.vercel.app/">Skip Intro for Stremio</a>, a free, open-source fork of <a href="https://github.com/OsamuDazai666/stremio-skip-intro">OsamuDazai666’s plugin</a>.</p>
+
+            <figure>
+                <a href="src/stremio-skip-intro.png"><img src="src/stremio-skip-intro.png" width="1200" height="545" alt="A video player at 00:30 of 24:00, showing the title card of the film Spring and a Skip Intro button in the bottom right corner."></a>
+                <figcaption>The demo on the project page. Title card cropped from <a href="https://studio.blender.org/films/spring/">Spring</a> by Blender Foundation and Andy Goralczyk, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</figcaption>
+            </figure>
+
+            <h2>Closing credits at 0:00</h2>
+
+            <p>The plugin gets its times from public databases that viewers fill in. For season 4, episode 2, <a href="https://theintrodb.org/">TheIntroDB</a> had the intro at 1:02 to 2:43. It also had an entry that said the closing credits ran from 0:00 to 1:41.</p>
+
+            <p>So the plugin did as it was told. It skipped the “credits” and landed at 1:41, right in the middle of the intro. Then it noticed the intro and skipped the rest of that too.</p>
+
+            <p>The fix is a rule any viewer could have written. Closing credits don’t play in the first half of an episode. In a sample of 113 episodes, the database had 27 entries like that. With the rule in place, none of them get through.</p>
+
+            <h2>The right times for a different video</h2>
+
+            <p>That explained the double jump. It didn’t explain why the times were still off.</p>
+
+            <p>The version I was watching starts with a “previously on” recap of about a minute. The database times came from the streaming version, where the episode starts sooner. Same show, same intro, different clock.</p>
+
+            <table>
+                <caption>The intro of season 4, episode 1</caption>
+                <thead><tr><th scope="col">Source</th><th scope="col">Starts</th><th scope="col">Ends</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row">Database</th><td>1:15</td><td>2:47</td></tr>
+                    <tr><th scope="row">My version</th><td>2:00</td><td>3:32</td></tr>
+                </tbody>
+            </table>
+
+            <p>The intro is the same length in both. It’s just <strong>45 seconds later</strong> in mine. At the other end of an episode, the same mistake is worse. The next episode could start while the last scene was still playing.</p>
+
+            <p>Many video files carry chapter marks, like the chapters on a DVD. The plugin now reads them and moves the database times to match. I went back to <em>House of Cards</em>, and it skipped the whole intro in one go.</p>
+
+            <h2>What if nobody has written the times down?</h2>
+
+            <p>I also run Jellyfin at home, where a plugin called <a href="https://github.com/intro-skipper/intro-skipper">Intro Skipper</a> doesn’t wait for a database. It listens. An intro is the bit of audio that repeats in every episode, so if you compare two episodes, it gives itself away.</p>
+
+            <p>Stremio can now do that too. Play two episodes from the same season, and the plugin compares short audio fingerprints. If at least 16 seconds match, that’s probably the opening.</p>
+
+            <p>A correct time can still feel wrong if you land in the middle of a word. So when there’s a short pause just before the end of the intro, the plugin lands there instead. And if it skips something you wanted to see, <strong>Undo skip</strong> stays on screen for five seconds.</p>
+
+            <h2>Before you install it</h2>
+
+            <ul>
+                <li><strong>Devices.</strong> There are installers for Windows, macOS and Linux. Android phones need a patched version of the Stremio app, made with Morphe. TVs, iPhones and iPads aren’t supported.</li>
+                <li><strong>Android.</strong> You may have to uninstall the original app first, which clears its local data. Check that you can sign in again before you do.</li>
+                <li><strong>First episodes.</strong> With no database entry and no chapters, the first episode you play has nothing to compare with. A new theme song or a different cut can also prevent a match.</li>
+                <li><strong>Data.</strong> The audio comparison runs on your device, but it can download extra data. On desktop you can turn it off in the player. On Android it waits for an unmetered connection.</li>
+            </ul>
+
+            <p>All of this saves me about a minute and a half per episode. I’m not going to work out how many episodes I need to watch to break even.</p>
+
+            <aside aria-label="Skip Intro for Stremio project">
+                <p>Install Skip Intro and try the player demo on the <a href="https://stremio-skip-intro.vercel.app/">project page</a>.</p>
+                <a href="https://github.com/lazargugleta/stremio-skip-intro"><strong>lazargugleta/stremio-skip-intro</strong> ↗</a>
+                <p>Source code and instructions on GitHub, under the MIT license. This is an independent community project, not an official Stremio product.</p>
+                <a href="https://stremio-skip-intro.vercel.app/#install">Installation</a> &nbsp;·&nbsp; <a href="https://github.com/lazargugleta/stremio-skip-intro/releases">Releases</a>
+            </aside>
+        </article>
+
+        <aside class="newsletter" aria-labelledby="newsletter-title">
+            <div class="newsletter-copy">
+                <h2 id="newsletter-title" class="newsletter-heading">The next article, in your inbox.</h2>
+                <p>New writing on data engineering and AI security.</p>
+            </div>
+            <div class="newsletter-signup">
+                <form action="https://www.lazargugleta.com/.netlify/functions/newsletter" method="post" aria-describedby="newsletter-consent">
+                    <fieldset class="newsletter-fields">
+                        <legend class="newsletter-label">Newsletter signup</legend>
+                        <label class="newsletter-label" for="newsletter-email">Email address</label>
+                        <input id="newsletter-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="254" pattern=".+@.+\..+" title="Use an address such as you@example.com" required>
+                        <input type="hidden" name="consent" value="yes">
+                        <div class="newsletter-label" aria-hidden="true">
+                            <label for="newsletter-website">Leave this field empty</label>
+                            <input id="newsletter-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+                        <button class="newsletter-submit" type="submit">Subscribe</button>
+                    </fieldset>
+                </form>
+                <p id="newsletter-consent" class="newsletter-note">By subscribing, you agree to receive new writing by email.</p>
+                <div class="newsletter-toast" role="status" aria-live="polite"></div>
+            </div>
+        </aside>
+
+        <section id="read-next" class="read-next" aria-labelledby="read-next-title">
+            <h2 id="read-next-title">Read next</h2>
+            <ul>
+                <li><a href="wishlist-shops.html">How My Perfume Obsession Turned Into an Open-Source Project</a> <span>Personal blog</span></li>
+                <li><a target="_blank" rel="noopener" href="https://chat4data.ai/blog/use-claude-mcp-for-web-scraping">Use Claude MCP for Web Scraping</a> <span>Chat4Data</span></li>
+                <li><a target="_blank" rel="noopener" href="https://medium.com/towards-artificial-intelligence/why-polars-destroys-pandas-in-all-possible-ways-for-data-scientists-cea244fedd53?sk=40a845fb81afbd5cb9e562cb15994635">Why Polars Destroys Pandas in All Possible Ways</a> <span>Medium</span></li>
+            </ul>
+        </section>
+
+        <footer class="footer">
+            <span>Copyright 2026 Lazar Gugleta &bull; built in Vienna</span>
+            <a href="blog.html">Back to the blog</a>
+        </footer>
+    </main>
+    <script src="js/site.js?v=24" defer></script>
+</body>
+</html>

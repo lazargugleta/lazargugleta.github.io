@@ -409,8 +409,8 @@ async function runTests() {
         assert(writingMediumatchColor === 'violet', 'MediuMatch publisher badge in writing card matches brand violet');
 
         const writingCardsCount = await client.evaluate('document.querySelectorAll(".writing-grid .writing-card").length');
-        assert(writingCardsCount === 7, `Writing section rendered 7 article cards (got ${writingCardsCount})`);
-        assert(await client.evaluate('document.querySelector(".writing-grid .writing-card").getAttribute("href") === "wishlist-shops.html"'), 'Homepage links to the wishlist article');
+        assert(writingCardsCount === 8, `Writing section rendered 8 article cards (got ${writingCardsCount})`);
+        assert(await client.evaluate('document.querySelector(".writing-grid .writing-card").getAttribute("href") === "stremio-skip-intro.html"'), 'Homepage links to the newest article');
         const mmWritingCount = await client.evaluate('document.querySelectorAll(".writing-grid .writing-card[data-publisher=\\"mediumatch\\"]").length');
         assert(mmWritingCount === 2, `Writing section includes 2 MediuMatch cards (got ${mmWritingCount})`);
 
@@ -817,7 +817,15 @@ async function runTests() {
 
         await client.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/blog.html` });
         await sleep(800);
-        assert(await client.evaluate('document.querySelector(".blog-card:not(.is-hidden)").getAttribute("href") === "wishlist-shops.html"'), 'Wishlist article is featured on the blog');
+        assert(await client.evaluate('document.querySelector(".blog-card:not(.is-hidden)").getAttribute("href") === "stremio-skip-intro.html"'), 'Newest article is featured on the blog');
+        await client.evaluate('document.querySelector(".blog-card[href*=stremio-skip-intro]").click()');
+        await sleep(500);
+        assert(await client.evaluate(`document.querySelector('article img').naturalWidth > 0 &&
+            !!document.querySelector('article a[href="https://stremio-skip-intro.vercel.app/"]') &&
+            !!document.querySelector('article a[href="https://github.com/lazargugleta/stremio-skip-intro"]')`), 'Stremio article shows the player and links to the project page and source');
+        assertZeroErrors('stremio article');
+        await client.send('Page.navigate', { url: `http://127.0.0.1:${PORT}/blog.html` });
+        await sleep(800);
         await client.evaluate('document.querySelector(".blog-card[href*=wishlist-shops]").click()');
         await sleep(500);
         assert(await client.evaluate(`document.querySelector('article img').naturalWidth > 0 &&
@@ -848,7 +856,7 @@ async function runTests() {
         await client.evaluate(`document.getElementById('blog-reset-filters').click()`);
         assert(await client.evaluate(`document.getElementById('article-search').value === '' &&
             location.search === '?ref=portfolio' && !location.hash &&
-            document.getElementById('pagination-info').textContent.includes('of 91 articles')`),
+            document.getElementById('pagination-info').textContent.includes('of 92 articles')`),
             'Reset clears the search and filters and preserves unrelated URL parameters');
 
         const blogCardsCount = await client.evaluate('document.querySelectorAll(".blog-card").length');
@@ -996,7 +1004,7 @@ async function runTests() {
         await client.evaluate(`document.querySelector('.filter-chip-profile[data-profile="all"]').click()`);
         await sleep(200);
         const resetProfileInfo = await client.evaluate('document.getElementById("pagination-info").textContent');
-        assert(resetProfileInfo.includes('of 91 articles'), `Resetting profile filter restores 91 articles (got "${resetProfileInfo}")`);
+        assert(resetProfileInfo.includes('of 92 articles'), `Resetting profile filter restores 92 articles (got "${resetProfileInfo}")`);
 
         // Test Smart Sorting Mechanisms
         await client.evaluate(`(() => {
@@ -1050,7 +1058,7 @@ async function runTests() {
         assert(await client.evaluate(`(() => {
             document.querySelector('[data-topic="browser-automation"]').click();
             return !location.hash && document.querySelector('[data-topic="all"]').getAttribute('aria-pressed') === 'true' &&
-                document.getElementById('pagination-info').textContent.includes('of 91 articles') &&
+                document.getElementById('pagination-info').textContent.includes('of 92 articles') &&
                 document.getElementById('blog-sort-select').value === 'title';
         })()`), 'Clicking the active topic restores all articles and preserves title sort');
 
@@ -1100,7 +1108,7 @@ async function runTests() {
         assert(await client.evaluate('document.activeElement.matches(\'.filter-chip-profile[data-profile="all"]\')'), 'Reset returns keyboard focus to visible All publisher control');
         await sleep(200);
         const postResetInfo = await client.evaluate('document.getElementById("pagination-info").textContent');
-        assert(postResetInfo.includes('of 91 articles'), `Empty state reset button restores all 91 articles (got "${postResetInfo}")`);
+        assert(postResetInfo.includes('of 92 articles'), `Empty state reset button restores all 92 articles (got "${postResetInfo}")`);
 
         const blogActive = await client.evaluate(`
             (() => {
@@ -1237,7 +1245,7 @@ async function runTests() {
         }
         await client.evaluate(`document.querySelector('main a[href="/blog.html"]').click()`);
         await sleep(400);
-        assert(await client.evaluate('location.pathname === "/blog.html" && document.querySelectorAll(".blog-card").length === 91'), 'Nested 404 recovery opens working blog');
+        assert(await client.evaluate('location.pathname === "/blog.html" && document.querySelectorAll(".blog-card").length === 92'), 'Nested 404 recovery opens working blog');
 
         console.log('\n--- Test 10: Cumulative Suite Integrity ---');
         assertZeroErrors('all combined interactions and page transitions');
