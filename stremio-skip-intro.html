@@ -86,11 +86,9 @@
 
             <p>There are two good ways to handle a TV intro. Skip it or watch it. My player had found a third.</p>
 
-            <p>I was watching <em>House of Cards</em> in Stremio with a community plugin that skips intros. It would jump, land in the middle of the opening titles, count down again, and jump a second time. So I told AI what I was seeing.</p>
+            <p>I was watching <em>House of Cards</em> in Stremio with a community plugin that skips intros. It would jump, land in the middle of the opening titles, count down again, and jump a second time. It didn’t skip the intro. It halved it.</p>
 
-            <blockquote>“it does not correctly skip it, the intro, it halves it”</blockquote>
-
-            <p>I asked for a reason and a fix. I ended up with <a href="https://stremio-skip-intro.vercel.app/">Skip Intro for Stremio</a>, a free, open-source fork of <a href="https://github.com/OsamuDazai666/stremio-skip-intro">OsamuDazai666’s plugin</a>.</p>
+            <p>So I went looking for the reason, and I fixed it. The result is <a href="https://stremio-skip-intro.vercel.app/">Skip Intro for Stremio</a>, a free, open-source fork of <a href="https://github.com/OsamuDazai666/stremio-skip-intro">OsamuDazai666’s plugin</a>.</p>
 
             <figure>
                 <a href="src/stremio-skip-intro.png"><img src="src/stremio-skip-intro.png" width="1200" height="545" alt="A video player at 00:30 of 24:00, showing the title card of the film Spring and a Skip Intro button in the bottom right corner."></a>
@@ -103,7 +101,7 @@
 
             <p>So the plugin did as it was told. It skipped the “credits” and landed at 1:41, right in the middle of the intro. Then it noticed the intro and skipped the rest of that too.</p>
 
-            <p>The fix is a rule any viewer could have written. Closing credits don’t play in the first half of an episode. In a sample of 113 episodes, the database had 27 entries like that. With the rule in place, none of them get through.</p>
+            <p>I fixed it with a rule any viewer could have written. Closing credits don’t play in the first half of an episode. In a sample of 113 episodes, the database had 27 entries like that. With the rule in place, none of them get through.</p>
 
             <h2>The right times for a different video</h2>
 
@@ -122,15 +120,15 @@
 
             <p>The intro is the same length in both. It’s just <strong>45 seconds later</strong> in mine. At the other end of an episode, the same mistake is worse. The next episode could start while the last scene was still playing.</p>
 
-            <p>Many video files carry chapter marks, like the chapters on a DVD. The plugin now reads them and moves the database times to match. I went back to <em>House of Cards</em>, and it skipped the whole intro in one go.</p>
+            <p>Many video files carry chapter marks, like the chapters on a DVD. I made the plugin read them and move the database times to match. Then I went back to <em>House of Cards</em>, and it skipped the whole intro in one go.</p>
 
             <h2>What if nobody has written the times down?</h2>
 
             <p>I also run Jellyfin at home, where a plugin called <a href="https://github.com/intro-skipper/intro-skipper">Intro Skipper</a> doesn’t wait for a database. It listens. An intro is the bit of audio that repeats in every episode, so if you compare two episodes, it gives itself away.</p>
 
-            <p>Stremio can now do that too. Play two episodes from the same season, and the plugin compares short audio fingerprints. If at least 16 seconds match, that’s probably the opening.</p>
+            <p>I wanted that in Stremio too, so I built it. Play two episodes from the same season, and the plugin compares short audio fingerprints. If at least 16 seconds match, that’s probably the opening.</p>
 
-            <p>A correct time can still feel wrong if you land in the middle of a word. So when there’s a short pause just before the end of the intro, the plugin lands there instead. And if it skips something you wanted to see, <strong>Undo skip</strong> stays on screen for five seconds.</p>
+            <p>A correct time can still feel wrong if you land in the middle of a word. So when there’s a short pause just before the end of the intro, I make the plugin land there instead. I also added <strong>Undo skip</strong>. If it skips something you wanted to see, the button stays on screen for five seconds.</p>
 
             <h2>Before you install it</h2>
 
