@@ -17,6 +17,7 @@ const filesToCopy = [
     'index.html',
     'blog.html',
     'wishlist-shops.html',
+    'stremio-skip-intro.html',
     '404.html',
     'apple-touch-icon.png',
     'favicon-16x16.png',
@@ -119,7 +120,7 @@ const git = args => require('child_process').execFileSync('git', args, { cwd: re
 let shallow = true;
 try { shallow = git(['rev-parse', '--is-shallow-repository']) !== 'false'; } catch { /* no git: keep dates */ }
 const sitemapPath = path.join(targetDir, 'sitemap.xml');
-const pageFor = { [`${SITE}/`]: 'index.html', [`${SITE}/blog.html`]: 'blog.html', [`${SITE}/wishlist-shops`]: 'wishlist-shops.html' };
+const pageFor = { [`${SITE}/`]: 'index.html', [`${SITE}/blog.html`]: 'blog.html', [`${SITE}/wishlist-shops`]: 'wishlist-shops.html', [`${SITE}/stremio-skip-intro`]: 'stremio-skip-intro.html' };
 if (shallow) {
     console.log('Sitemap: lastmod kept (shallow or no git history)');
 } else {

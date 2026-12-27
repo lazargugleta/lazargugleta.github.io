@@ -37,6 +37,7 @@ const htmlFiles = [
     'index.html',
     'blog.html',
     'wishlist-shops.html',
+    'stremio-skip-intro.html',
     '404.html'
 ];
 
